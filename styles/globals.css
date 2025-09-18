@@ -1,8 +1,57 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --brand-pink: #F15BB5;      /* primary */
+  --brand-purple: #9B5DE5;    /* secondary surface */
+  --brand-yellow: #FEE440;    /* accent */
+  --brand-blue: #00BBF9;      /* interactive */
+  --brand-aqua: #00F5D4;      /* background */
+
+  /* UI tokens */
+  --background: #00F5D4;
+  --foreground: #0a0a0a;
+  --radius: 0.625rem;
+  --card: #F0E9FF; /* light surface */
+  --card-foreground: #0a0a0a;
+  --popover: #F0E9FF;
+  --popover-foreground: #0a0a0a;
+  --primary: var(--brand-pink);
+  --primary-foreground: #0a0a0a;
+  --secondary: var(--brand-blue);
+  --secondary-foreground: #0a0a0a;
+  --muted: #e6fff8; /* soft aqua tint for subtle surfaces */
+  --muted-foreground: #164e63;
+  --accent: var(--brand-yellow);
+  --accent-foreground: #0a0a0a;
+  --destructive: #ef4444;
+  --border: #00000026; /* ~15% black */
+  --input: #0000001a;
+  --ring: #0ea5e9;
+
+  /* Background gradient endpoints */
+  --bg-start: var(--brand-aqua);
+  --bg-end: var(--brand-blue);
+
+  /* Charts (optional) */
+  --chart-1: var(--brand-purple);
+  --chart-2: var(--brand-pink);
+  --chart-3: var(--brand-blue);
+  --chart-4: var(--brand-aqua);
+  --chart-5: var(--brand-yellow);
+
+  /* Sidebar tokens map to brand */
+  --sidebar: #ebfffb;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: var(--brand-purple);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--brand-blue);
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #00000026;
+  --sidebar-ring: var(--ring);
 }
 
 @theme inline {
@@ -10,17 +59,156 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Force light theme regardless of system preference */
+    color-scheme: light;
+    --background: var(--brand-aqua);
+    --foreground: #0a0a0a;
+    --card: #F0E9FF;
+    --card-foreground: #0a0a0a;
+    --bg-start: var(--brand-aqua);
+    --bg-end: var(--brand-blue);
+    --border: #00000026;
   }
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color-scheme: light;
+}
+
+.dark {
+  /* Keep .dark from changing theme by mirroring light tokens */
+  --background: var(--brand-aqua);
+  --foreground: #0a0a0a;
+  --card: #F0E9FF;
+  --card-foreground: #0a0a0a;
+  --primary: var(--brand-pink);
+  --primary-foreground: #0a0a0a;
+  --secondary: var(--brand-blue);
+  --secondary-foreground: #0a0a0a;
+  --muted: #e6fff8;
+  --muted-foreground: #164e63;
+  --accent: var(--brand-yellow);
+  --accent-foreground: #0a0a0a;
+  --destructive: #ef4444;
+  --border: #00000026;
+  --input: #0000001a;
+  --ring: #0ea5e9;
+  --chart-1: var(--brand-purple);
+  --chart-2: var(--brand-pink);
+  --chart-3: var(--brand-blue);
+  --chart-4: var(--brand-aqua);
+  --chart-5: var(--brand-yellow);
+  --sidebar: #ebfffb;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: var(--brand-purple);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--brand-blue);
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #00000026;
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6, .heading {
+    font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  }
+}
+
+/* Utility helpers for explicit font use */
+@layer utilities {
+  /* Brand color helpers for components (Tailwind doesn't know our CSS vars) */
+  .bg-brand-pink { background-color: var(--brand-pink); }
+  .bg-brand-purple { background-color: var(--brand-purple); }
+  .bg-brand-blue { background-color: var(--brand-blue); }
+  .bg-brand-yellow { background-color: var(--brand-yellow); }
+  /* Semi-transparent variants for charts (cannot use /50 with custom vars) */
+  .bg-brand-pink-50 { background-color: rgba(241, 91, 181, 0.5); }
+  .bg-brand-pink-70 { background-color: rgba(241, 91, 181, 0.7); }
+  .bg-brand-purple-50 { background-color: rgba(155, 93, 229, 0.5); }
+  .bg-brand-purple-70 { background-color: rgba(155, 93, 229, 0.7); }
+  .bg-brand-blue-50 { background-color: rgba(0, 187, 249, 0.5); }
+  .bg-brand-blue-70 { background-color: rgba(0, 187, 249, 0.7); }
+  .text-brand-pink { color: var(--brand-pink); }
+  .text-brand-purple { color: var(--brand-purple); }
+  .text-brand-blue { color: var(--brand-blue); }
+  .text-brand-yellow { color: var(--brand-yellow); }
+
+  .font-poppins { font-family: "Poppins", sans-serif; }
+  .font-inter { font-family: "Inter", sans-serif; }
+
+  .neu-surface {
+    background: var(--card);
+    border-radius: var(--radius-xl);
+    /* subtle, non-glow shadows */
+    box-shadow:
+      8px 8px 20px rgba(0,0,0,0.15),
+      -8px -8px 20px rgba(255,255,255,0.6);
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .neu-pressed {
+    box-shadow:
+      inset 8px 8px 18px rgba(0,0,0,0.16),
+      inset -8px -8px 18px rgba(255,255,255,0.65);
+  }
+
+  .neu-interactive:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      10px 10px 24px rgba(0,0,0,0.16),
+      -10px -10px 24px rgba(255,255,255,0.62);
+  }
+
+  .neu-interactive:active {
+    transform: translateY(0);
+    box-shadow:
+      inset 10px 10px 22px rgba(0,0,0,0.18),
+      inset -10px -10px 22px rgba(255,255,255,0.66);
+  }
 }

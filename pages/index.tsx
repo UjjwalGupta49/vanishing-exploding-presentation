@@ -1,115 +1,125 @@
+import { useMemo } from "react";
+import Slide from "@/components/Slide";
+import SlideDeck from "@/components/SlideDeck";
+import { useSlides } from "@/hooks/useSlides";
+import Navigation from "@/components/Navigation";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const BackpropWhat = dynamic(() => import("@/components/slides/BackpropWhat"));
+const BackpropVisual = dynamic(() => import("@/components/slides/BackpropVisual"), { ssr: false });
+const TrainingPipeline = dynamic(() => import("@/components/slides/TrainingPipeline"));
+const VanishingExploding = dynamic(() => import("@/components/slides/VanishingExploding"), { ssr: false });
+const Relation = dynamic(() => import("@/components/slides/Relation"));
+const Initialization = dynamic(() => import("@/components/slides/Initialization"));
 
 export default function Home() {
-  return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
-    >
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              pages/index.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const slides = useMemo(
+    () => [
+      <Slide key="title" title="Vanishing and Exploding Gradients" className="">
+        <div className="space-y-8">
+          {/* Introduction */}
+          <div className="grid sm:grid-cols-[2fr,1fr] gap-6 items-start">
+            <div className="space-y-4">
+              <p className="text-lg leading-relaxed">
+                Deep neural networks learn through backpropagation, but this process can face
+                challenges when networks become very deep. This presentation explores these
+                challenges and their solutions through interactive visualizations.
+              </p>
+              <div className="bg-foreground/5 rounded-lg p-4">
+                <h3 className="font-semibold mb-2 text-brand-purple">Key Topics</h3>
+                <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-2">
+                  <li className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-brand-pink"/>
+                    <span>Backpropagation Basics</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-brand-purple"/>
+                    <span>Visual Examples</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-brand-blue"/>
+                    <span>Training Process</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-brand-yellow"/>
+                    <span>Gradient Problems</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="neu-surface rounded-xl p-4">
+              <Image
+                src="/concept-overview.svg"
+                alt="Neural network concept overview"
+                width={400}
+                height={300}
+                className="w-full h-auto dark:invert"
+              />
+            </div>
+          </div>
+
+          {/* Quick Overview */}
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div className="neu-surface rounded-xl p-4">
+              <h3 className="font-semibold mb-2 text-brand-pink">The Challenge</h3>
+              <p className="text-sm">
+                As neural networks get deeper, the learning signal can become too weak
+                (vanishing) or too strong (exploding), making training difficult.
+              </p>
+            </div>
+            <div className="neu-surface rounded-xl p-4">
+              <h3 className="font-semibold mb-2 text-brand-purple">Why It Matters</h3>
+              <p className="text-sm">
+                Understanding these issues is crucial for training deep networks effectively
+                and building more robust AI systems.
+              </p>
+            </div>
+            <div className="neu-surface rounded-xl p-4">
+              <h3 className="font-semibold mb-2 text-brand-blue">Our Approach</h3>
+              <p className="text-sm">
+                We'll use interactive visualizations to understand the problem and explore
+                practical solutions used in modern networks.
+              </p>
+            </div>
+          </div>
+
+          {/* Navigation Help */}
+          <div className="bg-foreground/5 rounded-lg p-4 text-sm text-center">
+            Use arrow keys or swipe to navigate • Press H for keyboard shortcuts
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </Slide>,
+      <Slide key="bp-what" title="What is backpropagation?">
+        <BackpropWhat />
+      </Slide>,
+      <Slide key="bp-visual" title="Visual example of backpropagation">
+        <BackpropVisual />
+      </Slide>,
+      <Slide key="bp-train" title="Backprop in model training">
+        <TrainingPipeline />
+      </Slide>,
+      <Slide key="ve-grad" title="Vanishing and Exploding Gradients">
+        <VanishingExploding />
+      </Slide>,
+      <Slide key="relation" title="How backprop and exploding gradients relate">
+        <Relation />
+      </Slide>,
+      <Slide key="init" title="Weight initialization: Xavier & He">
+        <Initialization />
+      </Slide>,
+    ],
+    []
+  );
+
+  const { index, goto, next, prev, total } = useSlides(slides.length);
+
+  return (
+    <>
+      <SlideDeck index={index} onIndexChange={goto} showProgress={false}>
+        {slides}
+      </SlideDeck>
+      <Navigation index={index} total={total} onPrev={prev} onNext={next} />
+    </>
   );
 }
