@@ -78,7 +78,7 @@ export default function Home() {
             <div className="neu-surface rounded-xl p-4">
               <h3 className="font-semibold mb-2 text-brand-blue">Our Approach</h3>
               <p className="text-sm">
-                We'll use interactive visualizations to understand the problem and explore
+                We&apos;ll use interactive visualizations to understand the problem and explore
                 practical solutions used in modern networks.
               </p>
             </div>

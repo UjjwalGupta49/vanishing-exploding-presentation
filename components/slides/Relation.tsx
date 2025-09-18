@@ -20,7 +20,7 @@ export default function Relation() {
           <ul className="list-disc pl-4 space-y-1">
             <li>Early layers receive tiny updates</li>
             <li>Training progress becomes very slow</li>
-            <li>Network can't learn long-range patterns</li>
+            <li>Network can&apos;t learn long-range patterns</li>
             <li>Common with deep networks and sigmoid/tanh</li>
           </ul>
         </div>

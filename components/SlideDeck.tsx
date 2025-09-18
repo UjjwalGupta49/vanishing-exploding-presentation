@@ -54,7 +54,7 @@ export function SlideDeck({ index, onIndexChange, children, className, showProgr
       }
     };
     container.addEventListener("wheel", onWheel, { passive: false });
-    return () => container.removeEventListener("wheel", onWheel as any);
+    return () => container.removeEventListener("wheel", onWheel as EventListener);
   }, [index, slides.length, onIndexChange]);
 
   return (
@@ -76,7 +76,9 @@ export function SlideDeck({ index, onIndexChange, children, className, showProgr
             aria-roledescription="slide"
             aria-label={`Slide ${i + 1} of ${slides.length}`}
             tabIndex={-1}
-            ref={(el) => (slideRefs.current[i] = el)}
+            ref={(el) => {
+              slideRefs.current[i] = el;
+            }}
           >
             {child}
           </div>

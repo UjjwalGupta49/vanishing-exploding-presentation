@@ -49,7 +49,7 @@ export default function BackpropWhat() {
               <div className="w-8 h-8 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue shrink-0">3</div>
               <div>
                 <h4 className="font-semibold">Backward Pass</h4>
-                <p className="text-sm">Error signals flow back, computing each weight's contribution</p>
+                <p className="text-sm">Error signals flow back, computing each weight&apos;s contribution</p>
               </div>
             </div>
             <div className="flex items-start gap-3">

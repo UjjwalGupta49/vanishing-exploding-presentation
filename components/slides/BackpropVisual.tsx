@@ -1,7 +1,6 @@
 import React from "react";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 function act(x: number, kind: "linear" | "tanh" | "relu") {
   if (kind === "tanh") return Math.tanh(x);
